@@ -1,0 +1,4180 @@
+{
+  "format": "umlstudio",
+  "version": 1,
+  "id": "prj_konyvklub",
+  "name": "Könyvklub rendszer",
+  "rootId": "el_kk0001",
+  "elements": {
+    "el_kk0001": {
+      "id": "el_kk0001",
+      "kind": "package",
+      "name": "Könyvklub rendszer",
+      "ownerId": null
+    },
+    "el_kk0003": {
+      "id": "el_kk0003",
+      "kind": "boundary",
+      "name": "Könyvklub rendszer",
+      "ownerId": "el_kk0001"
+    },
+    "el_kk0004": {
+      "id": "el_kk0004",
+      "kind": "actor",
+      "name": "Felhasználó",
+      "ownerId": "el_kk0001",
+      "isAbstract": true,
+      "documentation": "Absztrakt szereplő: a három szerepkör közös őse."
+    },
+    "el_kk0005": {
+      "id": "el_kk0005",
+      "kind": "actor",
+      "name": "Tag",
+      "ownerId": "el_kk0001",
+      "documentation": "Klubokhoz csatlakozó, eseményekre jelentkező és könyveket értékelő felhasználó."
+    },
+    "el_kk0006": {
+      "id": "el_kk0006",
+      "kind": "actor",
+      "name": "Klubvezető",
+      "ownerId": "el_kk0001",
+      "documentation": "A saját klubjait és azok eseményeit kezelő felhasználó."
+    },
+    "el_kk0007": {
+      "id": "el_kk0007",
+      "kind": "actor",
+      "name": "Adminisztrátor",
+      "ownerId": "el_kk0001",
+      "documentation": "A könyvkatalógust kezeli és statisztikákat kér le."
+    },
+    "el_kk0008": {
+      "id": "el_kk0008",
+      "kind": "usecase",
+      "name": "Szerepkör és felhasználó kiválasztása",
+      "ownerId": "el_kk0003"
+    },
+    "el_kk0009": {
+      "id": "el_kk0009",
+      "kind": "usecase",
+      "name": "Klubok böngészése",
+      "ownerId": "el_kk0003"
+    },
+    "el_kk000a": {
+      "id": "el_kk000a",
+      "kind": "usecase",
+      "name": "Csatlakozás klubhoz",
+      "ownerId": "el_kk0003"
+    },
+    "el_kk000b": {
+      "id": "el_kk000b",
+      "kind": "usecase",
+      "name": "Események keresése",
+      "ownerId": "el_kk0003"
+    },
+    "el_kk000c": {
+      "id": "el_kk000c",
+      "kind": "usecase",
+      "name": "Jelentkezés eseményre",
+      "ownerId": "el_kk0003",
+      "extensionPoints": [
+        "betelt létszám"
+      ],
+      "spec": {
+        "preconditions": "Az esemény szerepel a keresés találatai között.",
+        "postconditions": "Létrejön a jelentkezés (confirmed vagy waitlisted).",
+        "steps": [
+          {
+            "id": "st_kk000s",
+            "text": "Kiválasztja az eseményt.",
+            "by": "actor"
+          },
+          {
+            "id": "st_kk000t",
+            "text": "Ellenőrzi, hogy lehet-e még jelentkezni, és hogy a tag jelentkezett-e már.",
+            "by": "system"
+          },
+          {
+            "id": "st_kk000u",
+            "text": "Ha van szabad hely, a jelentkezés confirmed lesz.",
+            "by": "system"
+          }
+        ],
+        "alternatives": [
+          {
+            "id": "af_kk000w",
+            "name": "Nincs szabad hely",
+            "at": 3,
+            "condition": "betelt a létszám",
+            "steps": [
+              {
+                "id": "st_kk000v",
+                "text": "A jelentkezés waitlisted lesz, kiírja a várólistás helyet.",
+                "by": "system"
+              }
+            ]
+          },
+          {
+            "id": "af_kk000y",
+            "name": "Nem jelentkezhet",
+            "at": 2,
+            "condition": "valamelyik feltétel nem teljesül",
+            "steps": [
+              {
+                "id": "st_kk000x",
+                "text": "Hibaüzenet, nincs jelentkezés.",
+                "by": "system"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "el_kk000d": {
+      "id": "el_kk000d",
+      "kind": "usecase",
+      "name": "Várólistára kerülés",
+      "ownerId": "el_kk0003"
+    },
+    "el_kk000e": {
+      "id": "el_kk000e",
+      "kind": "usecase",
+      "name": "Jelentkezés lemondása",
+      "ownerId": "el_kk0003",
+      "extensionPoints": [
+        "felszabadult hely"
+      ],
+      "spec": {
+        "preconditions": "A jelentkezés a tagé.",
+        "postconditions": "A jelentkezés cancelled; elfogadott jelentkezésnél a legrégebbi várólistás confirmed lesz.",
+        "steps": [
+          {
+            "id": "st_kk000z",
+            "text": "Kiválasztja egy saját jelentkezését.",
+            "by": "actor"
+          },
+          {
+            "id": "st_kk0010",
+            "text": "Ellenőrzi, hogy nincs-e már lemondva, és nem járt-e le a határidő.",
+            "by": "system"
+          },
+          {
+            "id": "st_kk0011",
+            "text": "A státusz cancelled lesz, a jelentkezés megmarad.",
+            "by": "system"
+          }
+        ],
+        "alternatives": [
+          {
+            "id": "af_kk0013",
+            "name": "Felszabadult hely",
+            "at": 3,
+            "condition": "confirmed jelentkezést mondott le, és az esemény aktív",
+            "steps": [
+              {
+                "id": "st_kk0012",
+                "text": "A legrégebbi várólistás jelentkezés confirmed lesz.",
+                "by": "system"
+              }
+            ]
+          },
+          {
+            "id": "af_kk0015",
+            "name": "Lejárt határidő",
+            "at": 2,
+            "condition": "lejárt a jelentkezési határidő",
+            "steps": [
+              {
+                "id": "st_kk0014",
+                "text": "Hibaüzenet.",
+                "by": "system"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "el_kk000f": {
+      "id": "el_kk000f",
+      "kind": "usecase",
+      "name": "Várólistás jelentkező előléptetése",
+      "ownerId": "el_kk0003"
+    },
+    "el_kk000g": {
+      "id": "el_kk000g",
+      "kind": "usecase",
+      "name": "Könyv értékelése",
+      "ownerId": "el_kk0003"
+    },
+    "el_kk000h": {
+      "id": "el_kk000h",
+      "kind": "usecase",
+      "name": "Könyvek és értékelések megtekintése",
+      "ownerId": "el_kk0003"
+    },
+    "el_kk000i": {
+      "id": "el_kk000i",
+      "kind": "usecase",
+      "name": "Saját jelentkezések megtekintése",
+      "ownerId": "el_kk0003"
+    },
+    "el_kk000j": {
+      "id": "el_kk000j",
+      "kind": "usecase",
+      "name": "Klub létrehozása",
+      "ownerId": "el_kk0003"
+    },
+    "el_kk000k": {
+      "id": "el_kk000k",
+      "kind": "usecase",
+      "name": "Klub inaktiválása",
+      "ownerId": "el_kk0003"
+    },
+    "el_kk000l": {
+      "id": "el_kk000l",
+      "kind": "usecase",
+      "name": "Esemény létrehozása",
+      "ownerId": "el_kk0003",
+      "spec": {
+        "preconditions": "A klubvezető vezeti a klubot, és a klub aktív.",
+        "postconditions": "Létrejön az aktív esemény.",
+        "steps": [
+          {
+            "id": "st_kk0016",
+            "text": "Kiválasztja a saját aktív klubját és egy aktív könyvet.",
+            "by": "actor"
+          },
+          {
+            "id": "st_kk0017",
+            "text": "Megadja a nevet, az időpontot, a helyszínt vagy linket, a max. létszámot és a határidőt.",
+            "by": "actor"
+          },
+          {
+            "id": "st_kk0018",
+            "text": "Ellenőrzi: az időpont nem múltbeli, a határidő az esemény előtt van és még nem járt le, a létszám pozitív.",
+            "by": "system"
+          },
+          {
+            "id": "st_kk0019",
+            "text": "Létrejön az aktív esemény.",
+            "by": "system"
+          }
+        ],
+        "alternatives": [
+          {
+            "id": "af_kk001b",
+            "name": "Hibás adat",
+            "at": 3,
+            "condition": "valamelyik szabály sérül",
+            "steps": [
+              {
+                "id": "st_kk001a",
+                "text": "Kiírja a hibát.",
+                "by": "system"
+              }
+            ],
+            "resume": 2
+          }
+        ]
+      }
+    },
+    "el_kk000m": {
+      "id": "el_kk000m",
+      "kind": "usecase",
+      "name": "Esemény lemondása",
+      "ownerId": "el_kk0003"
+    },
+    "el_kk000n": {
+      "id": "el_kk000n",
+      "kind": "usecase",
+      "name": "Klub eseményeinek és jelentkezéseinek megtekintése",
+      "ownerId": "el_kk0003"
+    },
+    "el_kk000o": {
+      "id": "el_kk000o",
+      "kind": "usecase",
+      "name": "Könyvek kezelése",
+      "ownerId": "el_kk0003"
+    },
+    "el_kk000p": {
+      "id": "el_kk000p",
+      "kind": "usecase",
+      "name": "Statisztikák lekérése",
+      "ownerId": "el_kk0003"
+    },
+    "el_kk000q": {
+      "id": "el_kk000q",
+      "kind": "usecase",
+      "name": "Legaktívabb klubok",
+      "ownerId": "el_kk0003"
+    },
+    "el_kk000r": {
+      "id": "el_kk000r",
+      "kind": "usecase",
+      "name": "Toplistás könyvek",
+      "ownerId": "el_kk0003"
+    },
+    "el_kk003f": {
+      "id": "el_kk003f",
+      "kind": "package",
+      "name": "Konyvklub.Core.Domain",
+      "ownerId": "el_kk0001"
+    },
+    "el_kk003g": {
+      "id": "el_kk003g",
+      "kind": "package",
+      "name": "Konyvklub.Core.Data",
+      "ownerId": "el_kk0001"
+    },
+    "el_kk003h": {
+      "id": "el_kk003h",
+      "kind": "package",
+      "name": "Konyvklub.Core.Services",
+      "ownerId": "el_kk0001"
+    },
+    "el_kk003i": {
+      "id": "el_kk003i",
+      "kind": "package",
+      "name": "Konyvklub.Cli",
+      "ownerId": "el_kk0001"
+    },
+    "el_kk003j": {
+      "id": "el_kk003j",
+      "kind": "enum",
+      "name": "MemberRole",
+      "ownerId": "el_kk003f",
+      "literals": [
+        "Member",
+        "ClubLeader"
+      ],
+      "operations": []
+    },
+    "el_kk003k": {
+      "id": "el_kk003k",
+      "kind": "enum",
+      "name": "RegistrationStatus",
+      "ownerId": "el_kk003f",
+      "literals": [
+        "Confirmed",
+        "Waitlisted",
+        "Cancelled"
+      ],
+      "operations": []
+    },
+    "el_kk003o": {
+      "id": "el_kk003o",
+      "kind": "class",
+      "name": "Category",
+      "ownerId": "el_kk003f",
+      "visibility": "public",
+      "attributes": [
+        {
+          "id": "at_kk003l",
+          "name": "Id",
+          "type": "string",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk003m",
+          "name": "Name",
+          "type": "string",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk003n",
+          "name": "Active",
+          "type": "bool",
+          "visibility": "public"
+        }
+      ],
+      "operations": []
+    },
+    "el_kk003w": {
+      "id": "el_kk003w",
+      "kind": "class",
+      "name": "Book",
+      "ownerId": "el_kk003f",
+      "visibility": "public",
+      "attributes": [
+        {
+          "id": "at_kk003p",
+          "name": "Id",
+          "type": "string",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk003q",
+          "name": "Title",
+          "type": "string",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk003r",
+          "name": "Author",
+          "type": "string",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk003s",
+          "name": "Isbn",
+          "type": "string",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk003t",
+          "name": "PublishedYear",
+          "type": "int",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk003u",
+          "name": "Active",
+          "type": "bool",
+          "visibility": "public"
+        }
+      ],
+      "operations": [
+        {
+          "id": "op_kk003v",
+          "name": "Deactivate",
+          "returnType": "void",
+          "visibility": "public",
+          "params": []
+        }
+      ]
+    },
+    "el_kk0042": {
+      "id": "el_kk0042",
+      "kind": "class",
+      "name": "Member",
+      "ownerId": "el_kk003f",
+      "visibility": "public",
+      "attributes": [
+        {
+          "id": "at_kk003x",
+          "name": "Id",
+          "type": "string",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk003y",
+          "name": "Name",
+          "type": "string",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk003z",
+          "name": "Email",
+          "type": "string",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk0040",
+          "name": "Role",
+          "type": "MemberRole",
+          "visibility": "public"
+        }
+      ],
+      "operations": [
+        {
+          "id": "op_kk0041",
+          "name": "IsLeader",
+          "returnType": "bool",
+          "visibility": "public",
+          "params": []
+        }
+      ]
+    },
+    "el_kk004c": {
+      "id": "el_kk004c",
+      "kind": "class",
+      "name": "Club",
+      "ownerId": "el_kk003f",
+      "visibility": "public",
+      "attributes": [
+        {
+          "id": "at_kk0043",
+          "name": "Id",
+          "type": "string",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk0044",
+          "name": "Name",
+          "type": "string",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk0045",
+          "name": "Description",
+          "type": "string",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk0046",
+          "name": "Active",
+          "type": "bool",
+          "visibility": "public"
+        }
+      ],
+      "operations": [
+        {
+          "id": "op_kk0047",
+          "name": "IsMember",
+          "returnType": "bool",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk0048",
+              "name": "memberId",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": "op_kk0049",
+          "name": "AddMember",
+          "returnType": "void",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk004a",
+              "name": "memberId",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": "op_kk004b",
+          "name": "Deactivate",
+          "returnType": "void",
+          "visibility": "public",
+          "params": []
+        }
+      ]
+    },
+    "el_kk004n": {
+      "id": "el_kk004n",
+      "kind": "class",
+      "name": "ClubEvent",
+      "ownerId": "el_kk003f",
+      "visibility": "public",
+      "attributes": [
+        {
+          "id": "at_kk004d",
+          "name": "Id",
+          "type": "string",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk004e",
+          "name": "Title",
+          "type": "string",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk004f",
+          "name": "DateTime",
+          "type": "DateTime",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk004g",
+          "name": "Location",
+          "type": "string",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk004h",
+          "name": "MaxCapacity",
+          "type": "int",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk004i",
+          "name": "Deadline",
+          "type": "DateTime",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk004j",
+          "name": "Active",
+          "type": "bool",
+          "visibility": "public"
+        }
+      ],
+      "operations": [
+        {
+          "id": "op_kk004k",
+          "name": "IsOpen",
+          "returnType": "bool",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk004l",
+              "name": "now",
+              "type": "DateTime"
+            }
+          ]
+        },
+        {
+          "id": "op_kk004m",
+          "name": "Cancel",
+          "returnType": "void",
+          "visibility": "public",
+          "params": []
+        }
+      ]
+    },
+    "el_kk004t": {
+      "id": "el_kk004t",
+      "kind": "class",
+      "name": "Registration",
+      "ownerId": "el_kk003f",
+      "visibility": "public",
+      "attributes": [
+        {
+          "id": "at_kk004o",
+          "name": "Id",
+          "type": "string",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk004p",
+          "name": "RegisteredAt",
+          "type": "DateTime",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk004q",
+          "name": "Status",
+          "type": "RegistrationStatus",
+          "visibility": "public"
+        }
+      ],
+      "operations": [
+        {
+          "id": "op_kk004r",
+          "name": "Confirm",
+          "returnType": "void",
+          "visibility": "public",
+          "params": []
+        },
+        {
+          "id": "op_kk004s",
+          "name": "Cancel",
+          "returnType": "void",
+          "visibility": "public",
+          "params": []
+        }
+      ]
+    },
+    "el_kk0052": {
+      "id": "el_kk0052",
+      "kind": "class",
+      "name": "Review",
+      "ownerId": "el_kk003f",
+      "visibility": "public",
+      "attributes": [
+        {
+          "id": "at_kk004u",
+          "name": "Id",
+          "type": "string",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk004v",
+          "name": "Rating",
+          "type": "int",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk004w",
+          "name": "Comment",
+          "type": "string",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk004x",
+          "name": "Timestamp",
+          "type": "DateTime",
+          "visibility": "public"
+        }
+      ],
+      "operations": [
+        {
+          "id": "op_kk004y",
+          "name": "Update",
+          "returnType": "void",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk004z",
+              "name": "rating",
+              "type": "int"
+            },
+            {
+              "id": "pa_kk0050",
+              "name": "comment",
+              "type": "string"
+            },
+            {
+              "id": "pa_kk0051",
+              "name": "now",
+              "type": "DateTime"
+            }
+          ]
+        }
+      ]
+    },
+    "el_kk0062": {
+      "id": "el_kk0062",
+      "kind": "interface",
+      "name": "IClock",
+      "ownerId": "el_kk003h",
+      "visibility": "public",
+      "attributes": [],
+      "operations": [
+        {
+          "id": "op_kk0061",
+          "name": "Now",
+          "returnType": "DateTime",
+          "visibility": "public",
+          "params": []
+        }
+      ]
+    },
+    "el_kk0064": {
+      "id": "el_kk0064",
+      "kind": "class",
+      "name": "SystemClock",
+      "ownerId": "el_kk003h",
+      "visibility": "public",
+      "attributes": [],
+      "operations": [
+        {
+          "id": "op_kk0063",
+          "name": "Now",
+          "returnType": "DateTime",
+          "visibility": "public",
+          "params": []
+        }
+      ]
+    },
+    "el_kk006k": {
+      "id": "el_kk006k",
+      "kind": "class",
+      "name": "LibraryData",
+      "ownerId": "el_kk003g",
+      "visibility": "public",
+      "attributes": [
+        {
+          "id": "at_kk0065",
+          "name": "Categories",
+          "type": "List<Category>",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk0066",
+          "name": "Books",
+          "type": "List<Book>",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk0067",
+          "name": "Members",
+          "type": "List<Member>",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk0068",
+          "name": "Clubs",
+          "type": "List<Club>",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk0069",
+          "name": "Events",
+          "type": "List<ClubEvent>",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk006a",
+          "name": "Registrations",
+          "type": "List<Registration>",
+          "visibility": "public"
+        },
+        {
+          "id": "at_kk006b",
+          "name": "Reviews",
+          "type": "List<Review>",
+          "visibility": "public"
+        }
+      ],
+      "operations": [
+        {
+          "id": "op_kk006c",
+          "name": "FindEvent",
+          "returnType": "ClubEvent?",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk006d",
+              "name": "id",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": "op_kk006e",
+          "name": "FindRegistration",
+          "returnType": "Registration?",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk006f",
+              "name": "id",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": "op_kk006g",
+          "name": "RegistrationsOf",
+          "returnType": "IEnumerable<Registration>",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk006h",
+              "name": "eventId",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": "op_kk006i",
+          "name": "NewId",
+          "returnType": "string",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk006j",
+              "name": "prefix",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    "el_kk006p": {
+      "id": "el_kk006p",
+      "kind": "class",
+      "name": "JsonDataLoader",
+      "ownerId": "el_kk003g",
+      "visibility": "public",
+      "attributes": [],
+      "operations": [
+        {
+          "id": "op_kk006l",
+          "name": "Load",
+          "returnType": "LibraryData",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk006m",
+              "name": "path",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": "op_kk006n",
+          "name": "LoadFromString",
+          "returnType": "LibraryData",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk006o",
+              "name": "json",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    "el_kk006s": {
+      "id": "el_kk006s",
+      "kind": "class",
+      "name": "DataValidator",
+      "ownerId": "el_kk003g",
+      "visibility": "public",
+      "attributes": [],
+      "operations": [
+        {
+          "id": "op_kk006q",
+          "name": "Check",
+          "returnType": "List<string>",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk006r",
+              "name": "data",
+              "type": "LibraryData"
+            }
+          ]
+        }
+      ]
+    },
+    "el_kk006u": {
+      "id": "el_kk006u",
+      "kind": "class",
+      "name": "DataLoadException",
+      "ownerId": "el_kk003g",
+      "visibility": "public",
+      "attributes": [
+        {
+          "id": "at_kk006t",
+          "name": "Errors",
+          "type": "List<string>",
+          "visibility": "public"
+        }
+      ],
+      "operations": [],
+      "stereotype": "exception"
+    },
+    "el_kk006v": {
+      "id": "el_kk006v",
+      "kind": "class",
+      "name": "BusinessRuleException",
+      "ownerId": "el_kk003h",
+      "visibility": "public",
+      "attributes": [],
+      "operations": [],
+      "stereotype": "exception"
+    },
+    "el_kk007c": {
+      "id": "el_kk007c",
+      "kind": "class",
+      "name": "ClubService",
+      "ownerId": "el_kk003h",
+      "visibility": "public",
+      "attributes": [],
+      "operations": [
+        {
+          "id": "op_kk006w",
+          "name": "ActiveClubs",
+          "returnType": "List<Club>",
+          "visibility": "public",
+          "params": []
+        },
+        {
+          "id": "op_kk006x",
+          "name": "ClubsOf",
+          "returnType": "List<Club>",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk006y",
+              "name": "member",
+              "type": "Member"
+            }
+          ]
+        },
+        {
+          "id": "op_kk006z",
+          "name": "Join",
+          "returnType": "void",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk0070",
+              "name": "member",
+              "type": "Member"
+            },
+            {
+              "id": "pa_kk0071",
+              "name": "clubId",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": "op_kk0072",
+          "name": "Create",
+          "returnType": "Club",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk0073",
+              "name": "leader",
+              "type": "Member"
+            },
+            {
+              "id": "pa_kk0074",
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "id": "pa_kk0075",
+              "name": "description",
+              "type": "string"
+            },
+            {
+              "id": "pa_kk0076",
+              "name": "categoryId",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": "op_kk0077",
+          "name": "Deactivate",
+          "returnType": "void",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk0078",
+              "name": "leader",
+              "type": "Member"
+            },
+            {
+              "id": "pa_kk0079",
+              "name": "clubId",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": "op_kk007a",
+          "name": "ClubsLedBy",
+          "returnType": "List<Club>",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk007b",
+              "name": "leader",
+              "type": "Member"
+            }
+          ]
+        }
+      ]
+    },
+    "el_kk007r": {
+      "id": "el_kk007r",
+      "kind": "class",
+      "name": "EventService",
+      "ownerId": "el_kk003h",
+      "visibility": "public",
+      "attributes": [],
+      "operations": [
+        {
+          "id": "op_kk007d",
+          "name": "Search",
+          "returnType": "List<ClubEvent>",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk007e",
+              "name": "member",
+              "type": "Member"
+            },
+            {
+              "id": "pa_kk007f",
+              "name": "filter",
+              "type": "EventFilter"
+            }
+          ]
+        },
+        {
+          "id": "op_kk007g",
+          "name": "Create",
+          "returnType": "ClubEvent",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk007h",
+              "name": "leader",
+              "type": "Member"
+            },
+            {
+              "id": "pa_kk007i",
+              "name": "input",
+              "type": "NewEvent"
+            }
+          ]
+        },
+        {
+          "id": "op_kk007j",
+          "name": "Cancel",
+          "returnType": "void",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk007k",
+              "name": "leader",
+              "type": "Member"
+            },
+            {
+              "id": "pa_kk007l",
+              "name": "eventId",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": "op_kk007m",
+          "name": "OfClub",
+          "returnType": "List<ClubEvent>",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk007n",
+              "name": "leader",
+              "type": "Member"
+            },
+            {
+              "id": "pa_kk007o",
+              "name": "clubId",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": "op_kk007p",
+          "name": "FreePlaces",
+          "returnType": "int",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk007q",
+              "name": "ev",
+              "type": "ClubEvent"
+            }
+          ]
+        }
+      ]
+    },
+    "el_kk0084": {
+      "id": "el_kk0084",
+      "kind": "class",
+      "name": "RegistrationService",
+      "ownerId": "el_kk003h",
+      "visibility": "public",
+      "attributes": [],
+      "operations": [
+        {
+          "id": "op_kk007s",
+          "name": "Register",
+          "returnType": "Registration",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk007t",
+              "name": "member",
+              "type": "Member"
+            },
+            {
+              "id": "pa_kk007u",
+              "name": "eventId",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": "op_kk007v",
+          "name": "Cancel",
+          "returnType": "Registration?",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk007w",
+              "name": "member",
+              "type": "Member"
+            },
+            {
+              "id": "pa_kk007x",
+              "name": "registrationId",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": "op_kk007y",
+          "name": "OfMember",
+          "returnType": "List<Registration>",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk007z",
+              "name": "member",
+              "type": "Member"
+            }
+          ]
+        },
+        {
+          "id": "op_kk0080",
+          "name": "OfEvent",
+          "returnType": "List<Registration>",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk0081",
+              "name": "eventId",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": "op_kk0082",
+          "name": "WaitlistPosition",
+          "returnType": "int",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk0083",
+              "name": "reg",
+              "type": "Registration"
+            }
+          ]
+        }
+      ]
+    },
+    "el_kk008e": {
+      "id": "el_kk008e",
+      "kind": "class",
+      "name": "BookService",
+      "ownerId": "el_kk003h",
+      "visibility": "public",
+      "attributes": [],
+      "operations": [
+        {
+          "id": "op_kk0085",
+          "name": "All",
+          "returnType": "List<Book>",
+          "visibility": "public",
+          "params": []
+        },
+        {
+          "id": "op_kk0086",
+          "name": "Add",
+          "returnType": "Book",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk0087",
+              "name": "input",
+              "type": "BookInput"
+            }
+          ]
+        },
+        {
+          "id": "op_kk0088",
+          "name": "Update",
+          "returnType": "void",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk0089",
+              "name": "bookId",
+              "type": "string"
+            },
+            {
+              "id": "pa_kk008a",
+              "name": "input",
+              "type": "BookInput"
+            }
+          ]
+        },
+        {
+          "id": "op_kk008b",
+          "name": "Deactivate",
+          "returnType": "void",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk008c",
+              "name": "bookId",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": "op_kk008d",
+          "name": "Categories",
+          "returnType": "List<Category>",
+          "visibility": "public",
+          "params": []
+        }
+      ]
+    },
+    "el_kk008q": {
+      "id": "el_kk008q",
+      "kind": "class",
+      "name": "ReviewService",
+      "ownerId": "el_kk003h",
+      "visibility": "public",
+      "attributes": [],
+      "operations": [
+        {
+          "id": "op_kk008f",
+          "name": "Rate",
+          "returnType": "Review",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk008g",
+              "name": "member",
+              "type": "Member"
+            },
+            {
+              "id": "pa_kk008h",
+              "name": "bookId",
+              "type": "string"
+            },
+            {
+              "id": "pa_kk008i",
+              "name": "rating",
+              "type": "int"
+            },
+            {
+              "id": "pa_kk008j",
+              "name": "comment",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": "op_kk008k",
+          "name": "OfBook",
+          "returnType": "List<Review>",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk008l",
+              "name": "bookId",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": "op_kk008m",
+          "name": "OfMember",
+          "returnType": "List<Review>",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk008n",
+              "name": "member",
+              "type": "Member"
+            }
+          ]
+        },
+        {
+          "id": "op_kk008o",
+          "name": "Average",
+          "returnType": "double?",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk008p",
+              "name": "bookId",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    "el_kk008x": {
+      "id": "el_kk008x",
+      "kind": "class",
+      "name": "StatisticsService",
+      "ownerId": "el_kk003h",
+      "visibility": "public",
+      "attributes": [],
+      "operations": [
+        {
+          "id": "op_kk008r",
+          "name": "MostActiveClubs",
+          "returnType": "List<ClubStat>",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk008s",
+              "name": "from",
+              "type": "DateOnly"
+            },
+            {
+              "id": "pa_kk008t",
+              "name": "to",
+              "type": "DateOnly"
+            }
+          ]
+        },
+        {
+          "id": "op_kk008u",
+          "name": "TopBooks",
+          "returnType": "List<BookStat>",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk008v",
+              "name": "from",
+              "type": "DateOnly"
+            },
+            {
+              "id": "pa_kk008w",
+              "name": "to",
+              "type": "DateOnly"
+            }
+          ]
+        }
+      ]
+    },
+    "el_kk0095": {
+      "id": "el_kk0095",
+      "kind": "class",
+      "name": "Program",
+      "ownerId": "el_kk003i",
+      "visibility": "public",
+      "attributes": [],
+      "operations": [
+        {
+          "id": "op_kk008y",
+          "name": "Main",
+          "returnType": "int",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk008z",
+              "name": "args",
+              "type": "string[]"
+            }
+          ],
+          "isStatic": true
+        },
+        {
+          "id": "op_kk0090",
+          "name": "Run",
+          "returnType": "int",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk0091",
+              "name": "args",
+              "type": "string[]"
+            },
+            {
+              "id": "pa_kk0092",
+              "name": "input",
+              "type": "TextReader"
+            },
+            {
+              "id": "pa_kk0093",
+              "name": "output",
+              "type": "TextWriter"
+            },
+            {
+              "id": "pa_kk0094",
+              "name": "clock",
+              "type": "IClock"
+            }
+          ],
+          "isStatic": true
+        }
+      ]
+    },
+    "el_kk0098": {
+      "id": "el_kk0098",
+      "kind": "class",
+      "name": "MemberMenu",
+      "ownerId": "el_kk003i",
+      "visibility": "public",
+      "attributes": [],
+      "operations": [
+        {
+          "id": "op_kk0096",
+          "name": "Run",
+          "returnType": "void",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk0097",
+              "name": "member",
+              "type": "Member"
+            }
+          ]
+        }
+      ]
+    },
+    "el_kk009b": {
+      "id": "el_kk009b",
+      "kind": "class",
+      "name": "LeaderMenu",
+      "ownerId": "el_kk003i",
+      "visibility": "public",
+      "attributes": [],
+      "operations": [
+        {
+          "id": "op_kk0099",
+          "name": "Run",
+          "returnType": "void",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk009a",
+              "name": "leader",
+              "type": "Member"
+            }
+          ]
+        }
+      ]
+    },
+    "el_kk009d": {
+      "id": "el_kk009d",
+      "kind": "class",
+      "name": "AdminMenu",
+      "ownerId": "el_kk003i",
+      "visibility": "public",
+      "attributes": [],
+      "operations": [
+        {
+          "id": "op_kk009c",
+          "name": "Run",
+          "returnType": "void",
+          "visibility": "public",
+          "params": []
+        }
+      ]
+    },
+    "el_kk009n": {
+      "id": "el_kk009n",
+      "kind": "class",
+      "name": "ConsoleUi",
+      "ownerId": "el_kk003i",
+      "visibility": "public",
+      "attributes": [],
+      "operations": [
+        {
+          "id": "op_kk009e",
+          "name": "Choose",
+          "returnType": "int",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk009f",
+              "name": "title",
+              "type": "string"
+            },
+            {
+              "id": "pa_kk009g",
+              "name": "options",
+              "type": "string[]"
+            }
+          ]
+        },
+        {
+          "id": "op_kk009h",
+          "name": "ReadText",
+          "returnType": "string",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk009i",
+              "name": "prompt",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": "op_kk009j",
+          "name": "ReadInt",
+          "returnType": "int",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk009k",
+              "name": "prompt",
+              "type": "string"
+            }
+          ]
+        },
+        {
+          "id": "op_kk009l",
+          "name": "ReadDateTime",
+          "returnType": "DateTime",
+          "visibility": "public",
+          "params": [
+            {
+              "id": "pa_kk009m",
+              "name": "prompt",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    },
+    "el_kk00bm": {
+      "id": "el_kk00bm",
+      "kind": "lifeline",
+      "name": "tag",
+      "ownerId": "dg_kk00bl",
+      "represents": "Member"
+    },
+    "el_kk00bn": {
+      "id": "el_kk00bn",
+      "kind": "lifeline",
+      "name": "",
+      "ownerId": "dg_kk00bl",
+      "represents": "MemberMenu"
+    },
+    "el_kk00bo": {
+      "id": "el_kk00bo",
+      "kind": "lifeline",
+      "name": "",
+      "ownerId": "dg_kk00bl",
+      "represents": "RegistrationService"
+    },
+    "el_kk00bp": {
+      "id": "el_kk00bp",
+      "kind": "lifeline",
+      "name": "",
+      "ownerId": "dg_kk00bl",
+      "represents": "LibraryData"
+    },
+    "el_kk00bq": {
+      "id": "el_kk00bq",
+      "kind": "lifeline",
+      "name": "",
+      "ownerId": "dg_kk00bl",
+      "represents": "IClock"
+    },
+    "el_kk00br": {
+      "id": "el_kk00br",
+      "kind": "lifeline",
+      "name": "r",
+      "ownerId": "dg_kk00bl",
+      "represents": "Registration"
+    },
+    "el_kk00bs": {
+      "id": "el_kk00bs",
+      "kind": "lifeline",
+      "name": "w",
+      "ownerId": "dg_kk00bl",
+      "represents": "Registration"
+    },
+    "el_kk00cw": {
+      "id": "el_kk00cw",
+      "kind": "fragment",
+      "name": "",
+      "ownerId": "dg_kk00bl",
+      "operator": "opt",
+      "guard": "r confirmed volt, ev aktív"
+    },
+    "el_kk00cy": {
+      "id": "el_kk00cy",
+      "kind": "fragment",
+      "name": "",
+      "ownerId": "dg_kk00bl",
+      "operator": "opt",
+      "guard": "van waitlisted"
+    },
+    "el_kk00d1": {
+      "id": "el_kk00d1",
+      "kind": "initial",
+      "name": "",
+      "ownerId": "dg_kk00d0"
+    },
+    "el_kk00d2": {
+      "id": "el_kk00d2",
+      "kind": "choice",
+      "name": "",
+      "ownerId": "dg_kk00d0"
+    },
+    "el_kk00d3": {
+      "id": "el_kk00d3",
+      "kind": "state",
+      "name": "Confirmed",
+      "ownerId": "dg_kk00d0"
+    },
+    "el_kk00d4": {
+      "id": "el_kk00d4",
+      "kind": "state",
+      "name": "Waitlisted",
+      "ownerId": "dg_kk00d0"
+    },
+    "el_kk00d5": {
+      "id": "el_kk00d5",
+      "kind": "state",
+      "name": "Cancelled",
+      "ownerId": "dg_kk00d0"
+    },
+    "el_kk00d6": {
+      "id": "el_kk00d6",
+      "kind": "final",
+      "name": "",
+      "ownerId": "dg_kk00d0"
+    },
+    "el_kk00ds": {
+      "id": "el_kk00ds",
+      "kind": "initial",
+      "name": "",
+      "ownerId": "dg_kk00dr"
+    },
+    "el_kk00du": {
+      "id": "el_kk00du",
+      "kind": "action",
+      "name": "JSON-fájl beolvasása",
+      "ownerId": "dg_kk00dr"
+    },
+    "el_kk00dw": {
+      "id": "el_kk00dw",
+      "kind": "action",
+      "name": "Adatok ellenőrzése",
+      "ownerId": "dg_kk00dr"
+    },
+    "el_kk00dy": {
+      "id": "el_kk00dy",
+      "kind": "decision",
+      "name": "",
+      "ownerId": "dg_kk00dr"
+    },
+    "el_kk00e0": {
+      "id": "el_kk00e0",
+      "kind": "action",
+      "name": "Hibaüzenet kiírása",
+      "ownerId": "dg_kk00dr"
+    },
+    "el_kk00e2": {
+      "id": "el_kk00e2",
+      "kind": "final",
+      "name": "",
+      "ownerId": "dg_kk00dr"
+    },
+    "el_kk00e4": {
+      "id": "el_kk00e4",
+      "kind": "decision",
+      "name": "",
+      "ownerId": "dg_kk00dr"
+    },
+    "el_kk00e6": {
+      "id": "el_kk00e6",
+      "kind": "action",
+      "name": "Szerepkör választása",
+      "ownerId": "dg_kk00dr"
+    },
+    "el_kk00e8": {
+      "id": "el_kk00e8",
+      "kind": "decision",
+      "name": "",
+      "ownerId": "dg_kk00dr"
+    },
+    "el_kk00ea": {
+      "id": "el_kk00ea",
+      "kind": "final",
+      "name": "",
+      "ownerId": "dg_kk00dr"
+    },
+    "el_kk00ec": {
+      "id": "el_kk00ec",
+      "kind": "action",
+      "name": "Felhasználó választása",
+      "ownerId": "dg_kk00dr"
+    },
+    "el_kk00ee": {
+      "id": "el_kk00ee",
+      "kind": "decision",
+      "name": "",
+      "ownerId": "dg_kk00dr"
+    },
+    "el_kk00eg": {
+      "id": "el_kk00eg",
+      "kind": "action",
+      "name": "Menü megjelenítése",
+      "ownerId": "dg_kk00dr"
+    },
+    "el_kk00ei": {
+      "id": "el_kk00ei",
+      "kind": "decision",
+      "name": "",
+      "ownerId": "dg_kk00dr"
+    },
+    "el_kk00ek": {
+      "id": "el_kk00ek",
+      "kind": "action",
+      "name": "Művelet végrehajtása",
+      "ownerId": "dg_kk00dr"
+    }
+  },
+  "relations": {
+    "rel_kk001c": {
+      "id": "rel_kk001c",
+      "kind": "association",
+      "sourceId": "el_kk0004",
+      "targetId": "el_kk0008",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": false,
+      "sourceMultiplicity": "",
+      "targetMultiplicity": ""
+    },
+    "rel_kk001d": {
+      "id": "rel_kk001d",
+      "kind": "generalization",
+      "sourceId": "el_kk0005",
+      "targetId": "el_kk0004",
+      "ownerId": "el_kk0001"
+    },
+    "rel_kk001e": {
+      "id": "rel_kk001e",
+      "kind": "generalization",
+      "sourceId": "el_kk0006",
+      "targetId": "el_kk0004",
+      "ownerId": "el_kk0001"
+    },
+    "rel_kk001f": {
+      "id": "rel_kk001f",
+      "kind": "generalization",
+      "sourceId": "el_kk0007",
+      "targetId": "el_kk0004",
+      "ownerId": "el_kk0001"
+    },
+    "rel_kk001g": {
+      "id": "rel_kk001g",
+      "kind": "association",
+      "sourceId": "el_kk0005",
+      "targetId": "el_kk0009",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": false,
+      "sourceMultiplicity": "",
+      "targetMultiplicity": ""
+    },
+    "rel_kk001h": {
+      "id": "rel_kk001h",
+      "kind": "association",
+      "sourceId": "el_kk0005",
+      "targetId": "el_kk000a",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": false,
+      "sourceMultiplicity": "",
+      "targetMultiplicity": ""
+    },
+    "rel_kk001i": {
+      "id": "rel_kk001i",
+      "kind": "association",
+      "sourceId": "el_kk0005",
+      "targetId": "el_kk000b",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": false,
+      "sourceMultiplicity": "",
+      "targetMultiplicity": ""
+    },
+    "rel_kk001j": {
+      "id": "rel_kk001j",
+      "kind": "association",
+      "sourceId": "el_kk0005",
+      "targetId": "el_kk000c",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": false,
+      "sourceMultiplicity": "",
+      "targetMultiplicity": ""
+    },
+    "rel_kk001k": {
+      "id": "rel_kk001k",
+      "kind": "association",
+      "sourceId": "el_kk0005",
+      "targetId": "el_kk000e",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": false,
+      "sourceMultiplicity": "",
+      "targetMultiplicity": ""
+    },
+    "rel_kk001l": {
+      "id": "rel_kk001l",
+      "kind": "association",
+      "sourceId": "el_kk0005",
+      "targetId": "el_kk000g",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": false,
+      "sourceMultiplicity": "",
+      "targetMultiplicity": ""
+    },
+    "rel_kk001m": {
+      "id": "rel_kk001m",
+      "kind": "association",
+      "sourceId": "el_kk0005",
+      "targetId": "el_kk000h",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": false,
+      "sourceMultiplicity": "",
+      "targetMultiplicity": ""
+    },
+    "rel_kk001n": {
+      "id": "rel_kk001n",
+      "kind": "association",
+      "sourceId": "el_kk0005",
+      "targetId": "el_kk000i",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": false,
+      "sourceMultiplicity": "",
+      "targetMultiplicity": ""
+    },
+    "rel_kk001o": {
+      "id": "rel_kk001o",
+      "kind": "association",
+      "sourceId": "el_kk0006",
+      "targetId": "el_kk000j",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": false,
+      "sourceMultiplicity": "",
+      "targetMultiplicity": ""
+    },
+    "rel_kk001p": {
+      "id": "rel_kk001p",
+      "kind": "association",
+      "sourceId": "el_kk0006",
+      "targetId": "el_kk000k",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": false,
+      "sourceMultiplicity": "",
+      "targetMultiplicity": ""
+    },
+    "rel_kk001q": {
+      "id": "rel_kk001q",
+      "kind": "association",
+      "sourceId": "el_kk0006",
+      "targetId": "el_kk000l",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": false,
+      "sourceMultiplicity": "",
+      "targetMultiplicity": ""
+    },
+    "rel_kk001r": {
+      "id": "rel_kk001r",
+      "kind": "association",
+      "sourceId": "el_kk0006",
+      "targetId": "el_kk000m",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": false,
+      "sourceMultiplicity": "",
+      "targetMultiplicity": ""
+    },
+    "rel_kk001s": {
+      "id": "rel_kk001s",
+      "kind": "association",
+      "sourceId": "el_kk0006",
+      "targetId": "el_kk000n",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": false,
+      "sourceMultiplicity": "",
+      "targetMultiplicity": ""
+    },
+    "rel_kk001t": {
+      "id": "rel_kk001t",
+      "kind": "association",
+      "sourceId": "el_kk0007",
+      "targetId": "el_kk000o",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": false,
+      "sourceMultiplicity": "",
+      "targetMultiplicity": ""
+    },
+    "rel_kk001u": {
+      "id": "rel_kk001u",
+      "kind": "association",
+      "sourceId": "el_kk0007",
+      "targetId": "el_kk000p",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": false,
+      "sourceMultiplicity": "",
+      "targetMultiplicity": ""
+    },
+    "rel_kk001v": {
+      "id": "rel_kk001v",
+      "kind": "extend",
+      "sourceId": "el_kk000d",
+      "targetId": "el_kk000c",
+      "ownerId": "el_kk0001",
+      "extensionPoint": "betelt létszám"
+    },
+    "rel_kk001w": {
+      "id": "rel_kk001w",
+      "kind": "extend",
+      "sourceId": "el_kk000f",
+      "targetId": "el_kk000e",
+      "ownerId": "el_kk0001",
+      "extensionPoint": "felszabadult hely"
+    },
+    "rel_kk001x": {
+      "id": "rel_kk001x",
+      "kind": "include",
+      "sourceId": "el_kk000c",
+      "targetId": "el_kk000b",
+      "ownerId": "el_kk0001"
+    },
+    "rel_kk001y": {
+      "id": "rel_kk001y",
+      "kind": "include",
+      "sourceId": "el_kk000a",
+      "targetId": "el_kk0009",
+      "ownerId": "el_kk0001"
+    },
+    "rel_kk001z": {
+      "id": "rel_kk001z",
+      "kind": "generalization",
+      "sourceId": "el_kk000q",
+      "targetId": "el_kk000p",
+      "ownerId": "el_kk0001"
+    },
+    "rel_kk0020": {
+      "id": "rel_kk0020",
+      "kind": "generalization",
+      "sourceId": "el_kk000r",
+      "targetId": "el_kk000p",
+      "ownerId": "el_kk0001"
+    },
+    "rel_kk005d": {
+      "id": "rel_kk005d",
+      "kind": "association",
+      "sourceId": "el_kk003w",
+      "targetId": "el_kk003o",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": true,
+      "sourceMultiplicity": "0..*",
+      "targetMultiplicity": "1",
+      "targetRole": "kategória"
+    },
+    "rel_kk005f": {
+      "id": "rel_kk005f",
+      "kind": "association",
+      "sourceId": "el_kk0052",
+      "targetId": "el_kk003w",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": true,
+      "sourceMultiplicity": "0..*",
+      "targetMultiplicity": "1",
+      "targetRole": "könyv"
+    },
+    "rel_kk005h": {
+      "id": "rel_kk005h",
+      "kind": "association",
+      "sourceId": "el_kk0052",
+      "targetId": "el_kk0042",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": true,
+      "sourceMultiplicity": "0..*",
+      "targetMultiplicity": "1",
+      "targetRole": "szerző"
+    },
+    "rel_kk005j": {
+      "id": "rel_kk005j",
+      "kind": "association",
+      "sourceId": "el_kk004c",
+      "targetId": "el_kk003o",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": true,
+      "sourceMultiplicity": "0..*",
+      "targetMultiplicity": "1",
+      "targetRole": "fő kategória"
+    },
+    "rel_kk005l": {
+      "id": "rel_kk005l",
+      "kind": "association",
+      "sourceId": "el_kk004n",
+      "targetId": "el_kk004c",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": true,
+      "sourceMultiplicity": "0..*",
+      "targetMultiplicity": "1",
+      "targetRole": "klub"
+    },
+    "rel_kk005n": {
+      "id": "rel_kk005n",
+      "kind": "association",
+      "sourceId": "el_kk004n",
+      "targetId": "el_kk003w",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": true,
+      "sourceMultiplicity": "0..*",
+      "targetMultiplicity": "1",
+      "targetRole": "könyv"
+    },
+    "rel_kk005p": {
+      "id": "rel_kk005p",
+      "kind": "association",
+      "sourceId": "el_kk004t",
+      "targetId": "el_kk004n",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": true,
+      "sourceMultiplicity": "0..*",
+      "targetMultiplicity": "1",
+      "targetRole": "esemény"
+    },
+    "rel_kk005r": {
+      "id": "rel_kk005r",
+      "kind": "association",
+      "sourceId": "el_kk004t",
+      "targetId": "el_kk0042",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": true,
+      "sourceMultiplicity": "0..*",
+      "targetMultiplicity": "1",
+      "targetRole": "tag"
+    },
+    "rel_kk005t": {
+      "id": "rel_kk005t",
+      "kind": "dependency",
+      "sourceId": "el_kk0042",
+      "targetId": "el_kk003j",
+      "ownerId": "el_kk0001"
+    },
+    "rel_kk005v": {
+      "id": "rel_kk005v",
+      "kind": "dependency",
+      "sourceId": "el_kk004t",
+      "targetId": "el_kk003k",
+      "ownerId": "el_kk0001"
+    },
+    "rel_kk005x": {
+      "id": "rel_kk005x",
+      "kind": "association",
+      "sourceId": "el_kk004c",
+      "targetId": "el_kk0042",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": true,
+      "sourceMultiplicity": "0..*",
+      "targetMultiplicity": "1",
+      "targetRole": "vezető"
+    },
+    "rel_kk005z": {
+      "id": "rel_kk005z",
+      "kind": "association",
+      "sourceId": "el_kk004c",
+      "targetId": "el_kk0042",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": true,
+      "sourceMultiplicity": "0..*",
+      "targetMultiplicity": "1..*",
+      "targetRole": "tagok"
+    },
+    "rel_kk00a5": {
+      "id": "rel_kk00a5",
+      "kind": "dependency",
+      "sourceId": "el_kk0095",
+      "targetId": "el_kk006p",
+      "ownerId": "el_kk0001",
+      "name": "betölt"
+    },
+    "rel_kk00a6": {
+      "id": "rel_kk00a6",
+      "kind": "dependency",
+      "sourceId": "el_kk0095",
+      "targetId": "el_kk0098",
+      "ownerId": "el_kk0001"
+    },
+    "rel_kk00a7": {
+      "id": "rel_kk00a7",
+      "kind": "dependency",
+      "sourceId": "el_kk0095",
+      "targetId": "el_kk009b",
+      "ownerId": "el_kk0001"
+    },
+    "rel_kk00a8": {
+      "id": "rel_kk00a8",
+      "kind": "dependency",
+      "sourceId": "el_kk0095",
+      "targetId": "el_kk009d",
+      "ownerId": "el_kk0001"
+    },
+    "rel_kk00a9": {
+      "id": "rel_kk00a9",
+      "kind": "dependency",
+      "sourceId": "el_kk0098",
+      "targetId": "el_kk007c",
+      "ownerId": "el_kk0001"
+    },
+    "rel_kk00aa": {
+      "id": "rel_kk00aa",
+      "kind": "dependency",
+      "sourceId": "el_kk0098",
+      "targetId": "el_kk007r",
+      "ownerId": "el_kk0001"
+    },
+    "rel_kk00ab": {
+      "id": "rel_kk00ab",
+      "kind": "dependency",
+      "sourceId": "el_kk0098",
+      "targetId": "el_kk0084",
+      "ownerId": "el_kk0001"
+    },
+    "rel_kk00ac": {
+      "id": "rel_kk00ac",
+      "kind": "dependency",
+      "sourceId": "el_kk0098",
+      "targetId": "el_kk008q",
+      "ownerId": "el_kk0001"
+    },
+    "rel_kk00ad": {
+      "id": "rel_kk00ad",
+      "kind": "dependency",
+      "sourceId": "el_kk009b",
+      "targetId": "el_kk007c",
+      "ownerId": "el_kk0001"
+    },
+    "rel_kk00ae": {
+      "id": "rel_kk00ae",
+      "kind": "dependency",
+      "sourceId": "el_kk009b",
+      "targetId": "el_kk007r",
+      "ownerId": "el_kk0001"
+    },
+    "rel_kk00af": {
+      "id": "rel_kk00af",
+      "kind": "dependency",
+      "sourceId": "el_kk009b",
+      "targetId": "el_kk0084",
+      "ownerId": "el_kk0001"
+    },
+    "rel_kk00ag": {
+      "id": "rel_kk00ag",
+      "kind": "dependency",
+      "sourceId": "el_kk009d",
+      "targetId": "el_kk008e",
+      "ownerId": "el_kk0001"
+    },
+    "rel_kk00ah": {
+      "id": "rel_kk00ah",
+      "kind": "dependency",
+      "sourceId": "el_kk009d",
+      "targetId": "el_kk008x",
+      "ownerId": "el_kk0001"
+    },
+    "rel_kk00ai": {
+      "id": "rel_kk00ai",
+      "kind": "dependency",
+      "sourceId": "el_kk006p",
+      "targetId": "el_kk006s",
+      "ownerId": "el_kk0001"
+    },
+    "rel_kk00aj": {
+      "id": "rel_kk00aj",
+      "kind": "dependency",
+      "sourceId": "el_kk006s",
+      "targetId": "el_kk006u",
+      "ownerId": "el_kk0001",
+      "name": "«throws»"
+    },
+    "rel_kk00ak": {
+      "id": "rel_kk00ak",
+      "kind": "association",
+      "sourceId": "el_kk007c",
+      "targetId": "el_kk006k",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": true,
+      "sourceMultiplicity": "",
+      "targetMultiplicity": ""
+    },
+    "rel_kk00al": {
+      "id": "rel_kk00al",
+      "kind": "association",
+      "sourceId": "el_kk007r",
+      "targetId": "el_kk006k",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": true,
+      "sourceMultiplicity": "",
+      "targetMultiplicity": ""
+    },
+    "rel_kk00am": {
+      "id": "rel_kk00am",
+      "kind": "association",
+      "sourceId": "el_kk0084",
+      "targetId": "el_kk006k",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": true,
+      "sourceMultiplicity": "",
+      "targetMultiplicity": ""
+    },
+    "rel_kk00an": {
+      "id": "rel_kk00an",
+      "kind": "association",
+      "sourceId": "el_kk008q",
+      "targetId": "el_kk006k",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": true,
+      "sourceMultiplicity": "",
+      "targetMultiplicity": ""
+    },
+    "rel_kk00ao": {
+      "id": "rel_kk00ao",
+      "kind": "association",
+      "sourceId": "el_kk008e",
+      "targetId": "el_kk006k",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": true,
+      "sourceMultiplicity": "",
+      "targetMultiplicity": ""
+    },
+    "rel_kk00ap": {
+      "id": "rel_kk00ap",
+      "kind": "association",
+      "sourceId": "el_kk008x",
+      "targetId": "el_kk006k",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": true,
+      "sourceMultiplicity": "",
+      "targetMultiplicity": ""
+    },
+    "rel_kk00aq": {
+      "id": "rel_kk00aq",
+      "kind": "association",
+      "sourceId": "el_kk007r",
+      "targetId": "el_kk0062",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": true,
+      "sourceMultiplicity": "",
+      "targetMultiplicity": ""
+    },
+    "rel_kk00ar": {
+      "id": "rel_kk00ar",
+      "kind": "association",
+      "sourceId": "el_kk0084",
+      "targetId": "el_kk0062",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": true,
+      "sourceMultiplicity": "",
+      "targetMultiplicity": ""
+    },
+    "rel_kk00as": {
+      "id": "rel_kk00as",
+      "kind": "association",
+      "sourceId": "el_kk008q",
+      "targetId": "el_kk0062",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": true,
+      "sourceMultiplicity": "",
+      "targetMultiplicity": ""
+    },
+    "rel_kk00at": {
+      "id": "rel_kk00at",
+      "kind": "association",
+      "sourceId": "el_kk008e",
+      "targetId": "el_kk0062",
+      "ownerId": "el_kk0001",
+      "sourceNavigable": false,
+      "targetNavigable": true,
+      "sourceMultiplicity": "",
+      "targetMultiplicity": ""
+    },
+    "rel_kk00au": {
+      "id": "rel_kk00au",
+      "kind": "realization",
+      "sourceId": "el_kk0064",
+      "targetId": "el_kk0062",
+      "ownerId": "el_kk0001"
+    },
+    "rel_kk00bt": {
+      "id": "rel_kk00bt",
+      "kind": "message",
+      "sourceId": "el_kk00bm",
+      "targetId": "el_kk00bn",
+      "ownerId": "el_kk0001",
+      "name": "lemondás",
+      "messageSort": "sync",
+      "arguments": "registrationId"
+    },
+    "rel_kk00bv": {
+      "id": "rel_kk00bv",
+      "kind": "message",
+      "sourceId": "el_kk00bn",
+      "targetId": "el_kk00bo",
+      "ownerId": "el_kk0001",
+      "name": "Cancel",
+      "messageSort": "sync",
+      "arguments": "member, registrationId"
+    },
+    "rel_kk00bx": {
+      "id": "rel_kk00bx",
+      "kind": "message",
+      "sourceId": "el_kk00bo",
+      "targetId": "el_kk00bp",
+      "ownerId": "el_kk0001",
+      "name": "FindRegistration",
+      "messageSort": "sync",
+      "arguments": "registrationId"
+    },
+    "rel_kk00bz": {
+      "id": "rel_kk00bz",
+      "kind": "message",
+      "sourceId": "el_kk00bp",
+      "targetId": "el_kk00bo",
+      "ownerId": "el_kk0001",
+      "name": "r",
+      "messageSort": "reply",
+      "arguments": ""
+    },
+    "rel_kk00c1": {
+      "id": "rel_kk00c1",
+      "kind": "message",
+      "sourceId": "el_kk00bo",
+      "targetId": "el_kk00bp",
+      "ownerId": "el_kk0001",
+      "name": "FindEvent",
+      "messageSort": "sync",
+      "arguments": "r.EventId"
+    },
+    "rel_kk00c3": {
+      "id": "rel_kk00c3",
+      "kind": "message",
+      "sourceId": "el_kk00bp",
+      "targetId": "el_kk00bo",
+      "ownerId": "el_kk0001",
+      "name": "ev",
+      "messageSort": "reply",
+      "arguments": ""
+    },
+    "rel_kk00c5": {
+      "id": "rel_kk00c5",
+      "kind": "message",
+      "sourceId": "el_kk00bo",
+      "targetId": "el_kk00bq",
+      "ownerId": "el_kk0001",
+      "name": "Now",
+      "messageSort": "sync",
+      "arguments": ""
+    },
+    "rel_kk00c7": {
+      "id": "rel_kk00c7",
+      "kind": "message",
+      "sourceId": "el_kk00bq",
+      "targetId": "el_kk00bo",
+      "ownerId": "el_kk0001",
+      "name": "now",
+      "messageSort": "reply",
+      "arguments": ""
+    },
+    "rel_kk00c9": {
+      "id": "rel_kk00c9",
+      "kind": "message",
+      "sourceId": "el_kk00bo",
+      "targetId": "el_kk00br",
+      "ownerId": "el_kk0001",
+      "name": "Cancel",
+      "messageSort": "sync",
+      "arguments": ""
+    },
+    "rel_kk00cb": {
+      "id": "rel_kk00cb",
+      "kind": "message",
+      "sourceId": "el_kk00br",
+      "targetId": "el_kk00bo",
+      "ownerId": "el_kk0001",
+      "name": "",
+      "messageSort": "reply",
+      "arguments": ""
+    },
+    "rel_kk00cd": {
+      "id": "rel_kk00cd",
+      "kind": "message",
+      "sourceId": "el_kk00bo",
+      "targetId": "el_kk00bp",
+      "ownerId": "el_kk0001",
+      "name": "RegistrationsOf",
+      "messageSort": "sync",
+      "arguments": "ev.Id"
+    },
+    "rel_kk00cf": {
+      "id": "rel_kk00cf",
+      "kind": "message",
+      "sourceId": "el_kk00bp",
+      "targetId": "el_kk00bo",
+      "ownerId": "el_kk0001",
+      "name": "list",
+      "messageSort": "reply",
+      "arguments": ""
+    },
+    "rel_kk00ch": {
+      "id": "rel_kk00ch",
+      "kind": "message",
+      "sourceId": "el_kk00bo",
+      "targetId": "el_kk00bs",
+      "ownerId": "el_kk0001",
+      "name": "Confirm",
+      "messageSort": "sync",
+      "arguments": ""
+    },
+    "rel_kk00cj": {
+      "id": "rel_kk00cj",
+      "kind": "message",
+      "sourceId": "el_kk00bs",
+      "targetId": "el_kk00bo",
+      "ownerId": "el_kk0001",
+      "name": "",
+      "messageSort": "reply",
+      "arguments": ""
+    },
+    "rel_kk00cl": {
+      "id": "rel_kk00cl",
+      "kind": "message",
+      "sourceId": "el_kk00bo",
+      "targetId": "el_kk00bn",
+      "ownerId": "el_kk0001",
+      "name": "w",
+      "messageSort": "reply",
+      "arguments": ""
+    },
+    "rel_kk00cn": {
+      "id": "rel_kk00cn",
+      "kind": "message",
+      "sourceId": "el_kk00bn",
+      "targetId": "el_kk00bm",
+      "ownerId": "el_kk0001",
+      "name": "eredmény kiírása",
+      "messageSort": "reply",
+      "arguments": ""
+    },
+    "rel_kk00dd": {
+      "id": "rel_kk00dd",
+      "kind": "transition",
+      "sourceId": "el_kk00d1",
+      "targetId": "el_kk00d2",
+      "ownerId": "el_kk0001",
+      "trigger": "",
+      "guard": "",
+      "effect": ""
+    },
+    "rel_kk00df": {
+      "id": "rel_kk00df",
+      "kind": "transition",
+      "sourceId": "el_kk00d2",
+      "targetId": "el_kk00d3",
+      "ownerId": "el_kk0001",
+      "trigger": "",
+      "guard": "van szabad hely",
+      "effect": ""
+    },
+    "rel_kk00dh": {
+      "id": "rel_kk00dh",
+      "kind": "transition",
+      "sourceId": "el_kk00d2",
+      "targetId": "el_kk00d4",
+      "ownerId": "el_kk0001",
+      "trigger": "",
+      "guard": "betelt",
+      "effect": ""
+    },
+    "rel_kk00dj": {
+      "id": "rel_kk00dj",
+      "kind": "transition",
+      "sourceId": "el_kk00d4",
+      "targetId": "el_kk00d3",
+      "ownerId": "el_kk0001",
+      "trigger": "Confirm",
+      "guard": "",
+      "effect": ""
+    },
+    "rel_kk00dl": {
+      "id": "rel_kk00dl",
+      "kind": "transition",
+      "sourceId": "el_kk00d3",
+      "targetId": "el_kk00d5",
+      "ownerId": "el_kk0001",
+      "trigger": "Cancel",
+      "guard": "határidőn belül",
+      "effect": "várólista előléptetése"
+    },
+    "rel_kk00dn": {
+      "id": "rel_kk00dn",
+      "kind": "transition",
+      "sourceId": "el_kk00d4",
+      "targetId": "el_kk00d5",
+      "ownerId": "el_kk0001",
+      "trigger": "Cancel",
+      "guard": "határidőn belül",
+      "effect": ""
+    },
+    "rel_kk00dp": {
+      "id": "rel_kk00dp",
+      "kind": "transition",
+      "sourceId": "el_kk00d5",
+      "targetId": "el_kk00d6",
+      "ownerId": "el_kk0001",
+      "trigger": "",
+      "guard": "",
+      "effect": ""
+    },
+    "rel_kk00em": {
+      "id": "rel_kk00em",
+      "kind": "controlFlow",
+      "sourceId": "el_kk00ds",
+      "targetId": "el_kk00du",
+      "ownerId": "el_kk0001",
+      "guard": ""
+    },
+    "rel_kk00eo": {
+      "id": "rel_kk00eo",
+      "kind": "controlFlow",
+      "sourceId": "el_kk00du",
+      "targetId": "el_kk00dw",
+      "ownerId": "el_kk0001",
+      "guard": ""
+    },
+    "rel_kk00eq": {
+      "id": "rel_kk00eq",
+      "kind": "controlFlow",
+      "sourceId": "el_kk00dw",
+      "targetId": "el_kk00dy",
+      "ownerId": "el_kk0001",
+      "guard": ""
+    },
+    "rel_kk00es": {
+      "id": "rel_kk00es",
+      "kind": "controlFlow",
+      "sourceId": "el_kk00dy",
+      "targetId": "el_kk00e0",
+      "ownerId": "el_kk0001",
+      "guard": "hibás"
+    },
+    "rel_kk00eu": {
+      "id": "rel_kk00eu",
+      "kind": "controlFlow",
+      "sourceId": "el_kk00e0",
+      "targetId": "el_kk00e2",
+      "ownerId": "el_kk0001",
+      "guard": ""
+    },
+    "rel_kk00ew": {
+      "id": "rel_kk00ew",
+      "kind": "controlFlow",
+      "sourceId": "el_kk00dy",
+      "targetId": "el_kk00e4",
+      "ownerId": "el_kk0001",
+      "guard": "rendben"
+    },
+    "rel_kk00ey": {
+      "id": "rel_kk00ey",
+      "kind": "controlFlow",
+      "sourceId": "el_kk00e4",
+      "targetId": "el_kk00e6",
+      "ownerId": "el_kk0001",
+      "guard": ""
+    },
+    "rel_kk00f0": {
+      "id": "rel_kk00f0",
+      "kind": "controlFlow",
+      "sourceId": "el_kk00e6",
+      "targetId": "el_kk00e8",
+      "ownerId": "el_kk0001",
+      "guard": ""
+    },
+    "rel_kk00f2": {
+      "id": "rel_kk00f2",
+      "kind": "controlFlow",
+      "sourceId": "el_kk00e8",
+      "targetId": "el_kk00ea",
+      "ownerId": "el_kk0001",
+      "guard": "kilépés"
+    },
+    "rel_kk00f4": {
+      "id": "rel_kk00f4",
+      "kind": "controlFlow",
+      "sourceId": "el_kk00e8",
+      "targetId": "el_kk00ec",
+      "ownerId": "el_kk0001",
+      "guard": "tag / klubvezető"
+    },
+    "rel_kk00f6": {
+      "id": "rel_kk00f6",
+      "kind": "controlFlow",
+      "sourceId": "el_kk00e8",
+      "targetId": "el_kk00ee",
+      "ownerId": "el_kk0001",
+      "guard": "adminisztrátor"
+    },
+    "rel_kk00f8": {
+      "id": "rel_kk00f8",
+      "kind": "controlFlow",
+      "sourceId": "el_kk00ec",
+      "targetId": "el_kk00ee",
+      "ownerId": "el_kk0001",
+      "guard": ""
+    },
+    "rel_kk00fa": {
+      "id": "rel_kk00fa",
+      "kind": "controlFlow",
+      "sourceId": "el_kk00ee",
+      "targetId": "el_kk00eg",
+      "ownerId": "el_kk0001",
+      "guard": ""
+    },
+    "rel_kk00fc": {
+      "id": "rel_kk00fc",
+      "kind": "controlFlow",
+      "sourceId": "el_kk00eg",
+      "targetId": "el_kk00ei",
+      "ownerId": "el_kk0001",
+      "guard": ""
+    },
+    "rel_kk00fe": {
+      "id": "rel_kk00fe",
+      "kind": "controlFlow",
+      "sourceId": "el_kk00ei",
+      "targetId": "el_kk00ek",
+      "ownerId": "el_kk0001",
+      "guard": "művelet"
+    },
+    "rel_kk00fg": {
+      "id": "rel_kk00fg",
+      "kind": "controlFlow",
+      "sourceId": "el_kk00ek",
+      "targetId": "el_kk00ee",
+      "ownerId": "el_kk0001",
+      "guard": ""
+    },
+    "rel_kk00fi": {
+      "id": "rel_kk00fi",
+      "kind": "controlFlow",
+      "sourceId": "el_kk00ei",
+      "targetId": "el_kk00e4",
+      "ownerId": "el_kk0001",
+      "guard": "kijelentkezés"
+    }
+  },
+  "diagrams": {
+    "dg_kk0002": {
+      "id": "dg_kk0002",
+      "name": "Használati esetek",
+      "type": "usecase",
+      "ownerId": "el_kk0001",
+      "nodes": [
+        {
+          "id": "nv_kk0021",
+          "elementId": "el_kk0003",
+          "x": 520,
+          "y": 10,
+          "w": 660,
+          "h": 1620
+        },
+        {
+          "id": "nv_kk0022",
+          "elementId": "el_kk0004",
+          "x": 10,
+          "y": 20,
+          "w": 70,
+          "h": 110
+        },
+        {
+          "id": "nv_kk0023",
+          "elementId": "el_kk0005",
+          "x": 180,
+          "y": 440,
+          "w": 70,
+          "h": 110
+        },
+        {
+          "id": "nv_kk0024",
+          "elementId": "el_kk0006",
+          "x": 180,
+          "y": 1040,
+          "w": 70,
+          "h": 110
+        },
+        {
+          "id": "nv_kk0025",
+          "elementId": "el_kk0007",
+          "x": 180,
+          "y": 1410,
+          "w": 70,
+          "h": 110
+        },
+        {
+          "id": "nv_kk0026",
+          "elementId": "el_kk0008",
+          "x": 560,
+          "y": 40,
+          "w": 190,
+          "h": 70
+        },
+        {
+          "id": "nv_kk0027",
+          "elementId": "el_kk0009",
+          "x": 560,
+          "y": 140,
+          "w": 190,
+          "h": 70
+        },
+        {
+          "id": "nv_kk0028",
+          "elementId": "el_kk000a",
+          "x": 560,
+          "y": 230,
+          "w": 190,
+          "h": 70
+        },
+        {
+          "id": "nv_kk0029",
+          "elementId": "el_kk000b",
+          "x": 560,
+          "y": 320,
+          "w": 190,
+          "h": 70
+        },
+        {
+          "id": "nv_kk002a",
+          "elementId": "el_kk000c",
+          "x": 560,
+          "y": 410,
+          "w": 190,
+          "h": 70
+        },
+        {
+          "id": "nv_kk002b",
+          "elementId": "el_kk000e",
+          "x": 560,
+          "y": 510,
+          "w": 190,
+          "h": 70
+        },
+        {
+          "id": "nv_kk002c",
+          "elementId": "el_kk000g",
+          "x": 560,
+          "y": 610,
+          "w": 190,
+          "h": 70
+        },
+        {
+          "id": "nv_kk002d",
+          "elementId": "el_kk000h",
+          "x": 560,
+          "y": 700,
+          "w": 190,
+          "h": 70
+        },
+        {
+          "id": "nv_kk002e",
+          "elementId": "el_kk000i",
+          "x": 560,
+          "y": 790,
+          "w": 190,
+          "h": 70
+        },
+        {
+          "id": "nv_kk002f",
+          "elementId": "el_kk000d",
+          "x": 950,
+          "y": 410,
+          "w": 190,
+          "h": 70
+        },
+        {
+          "id": "nv_kk002g",
+          "elementId": "el_kk000f",
+          "x": 950,
+          "y": 510,
+          "w": 190,
+          "h": 70
+        },
+        {
+          "id": "nv_kk002h",
+          "elementId": "el_kk000j",
+          "x": 560,
+          "y": 910,
+          "w": 190,
+          "h": 70
+        },
+        {
+          "id": "nv_kk002i",
+          "elementId": "el_kk000k",
+          "x": 560,
+          "y": 1000,
+          "w": 190,
+          "h": 70
+        },
+        {
+          "id": "nv_kk002j",
+          "elementId": "el_kk000l",
+          "x": 560,
+          "y": 1090,
+          "w": 190,
+          "h": 70
+        },
+        {
+          "id": "nv_kk002k",
+          "elementId": "el_kk000m",
+          "x": 560,
+          "y": 1180,
+          "w": 190,
+          "h": 70
+        },
+        {
+          "id": "nv_kk002l",
+          "elementId": "el_kk000n",
+          "x": 560,
+          "y": 1270,
+          "w": 190,
+          "h": 70
+        },
+        {
+          "id": "nv_kk002m",
+          "elementId": "el_kk000o",
+          "x": 560,
+          "y": 1390,
+          "w": 190,
+          "h": 70
+        },
+        {
+          "id": "nv_kk002n",
+          "elementId": "el_kk000p",
+          "x": 560,
+          "y": 1500,
+          "w": 190,
+          "h": 70
+        },
+        {
+          "id": "nv_kk002o",
+          "elementId": "el_kk000q",
+          "x": 950,
+          "y": 1440,
+          "w": 190,
+          "h": 70
+        },
+        {
+          "id": "nv_kk002p",
+          "elementId": "el_kk000r",
+          "x": 950,
+          "y": 1540,
+          "w": 190,
+          "h": 70
+        }
+      ],
+      "edges": [
+        {
+          "id": "ev_kk002q",
+          "relationId": "rel_kk001c",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk002r",
+          "relationId": "rel_kk001d",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk002s",
+          "relationId": "rel_kk001e",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk002t",
+          "relationId": "rel_kk001f",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk002u",
+          "relationId": "rel_kk001g",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk002v",
+          "relationId": "rel_kk001h",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk002w",
+          "relationId": "rel_kk001i",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk002x",
+          "relationId": "rel_kk001j",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk002y",
+          "relationId": "rel_kk001k",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk002z",
+          "relationId": "rel_kk001l",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk0030",
+          "relationId": "rel_kk001m",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk0031",
+          "relationId": "rel_kk001n",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk0032",
+          "relationId": "rel_kk001o",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk0033",
+          "relationId": "rel_kk001p",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk0034",
+          "relationId": "rel_kk001q",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk0035",
+          "relationId": "rel_kk001r",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk0036",
+          "relationId": "rel_kk001s",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk0037",
+          "relationId": "rel_kk001t",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk0038",
+          "relationId": "rel_kk001u",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk0039",
+          "relationId": "rel_kk001v",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk003a",
+          "relationId": "rel_kk001w",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk003b",
+          "relationId": "rel_kk001x",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk003c",
+          "relationId": "rel_kk001y",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk003d",
+          "relationId": "rel_kk001z",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk003e",
+          "relationId": "rel_kk0020",
+          "routing": "straight"
+        }
+      ],
+      "showFrame": false,
+      "documentation": "nolayout"
+    },
+    "dg_kk0053": {
+      "id": "dg_kk0053",
+      "name": "Domain modell",
+      "type": "class",
+      "ownerId": "el_kk0001",
+      "nodes": [
+        {
+          "id": "nv_kk0054",
+          "elementId": "el_kk003o",
+          "x": 60,
+          "y": 60,
+          "w": 150,
+          "h": 115
+        },
+        {
+          "id": "nv_kk0055",
+          "elementId": "el_kk003w",
+          "x": 458,
+          "y": 60,
+          "w": 164,
+          "h": 191
+        },
+        {
+          "id": "nv_kk0056",
+          "elementId": "el_kk0052",
+          "x": 814,
+          "y": 60,
+          "w": 433,
+          "h": 153
+        },
+        {
+          "id": "nv_kk0057",
+          "elementId": "el_kk0042",
+          "x": 1377,
+          "y": 60,
+          "w": 150,
+          "h": 153
+        },
+        {
+          "id": "nv_kk0058",
+          "elementId": "el_kk004c",
+          "x": 60,
+          "y": 360,
+          "w": 268,
+          "h": 191
+        },
+        {
+          "id": "nv_kk0059",
+          "elementId": "el_kk004n",
+          "x": 458,
+          "y": 360,
+          "w": 226,
+          "h": 229
+        },
+        {
+          "id": "nv_kk005a",
+          "elementId": "el_kk004t",
+          "x": 814,
+          "y": 360,
+          "w": 219,
+          "h": 153
+        },
+        {
+          "id": "nv_kk005b",
+          "elementId": "el_kk003j",
+          "x": 1417,
+          "y": 400,
+          "w": 150,
+          "h": 102
+        },
+        {
+          "id": "nv_kk005c",
+          "elementId": "el_kk003k",
+          "x": 854,
+          "y": 603,
+          "w": 150,
+          "h": 121
+        }
+      ],
+      "edges": [
+        {
+          "id": "ev_kk005e",
+          "relationId": "rel_kk005d",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk005g",
+          "relationId": "rel_kk005f",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk005i",
+          "relationId": "rel_kk005h",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk005k",
+          "relationId": "rel_kk005j",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk005m",
+          "relationId": "rel_kk005l",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk005o",
+          "relationId": "rel_kk005n",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk005q",
+          "relationId": "rel_kk005p",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk005s",
+          "relationId": "rel_kk005r",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk005u",
+          "relationId": "rel_kk005t",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk005w",
+          "relationId": "rel_kk005v",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk005y",
+          "relationId": "rel_kk005x",
+          "routing": "orthogonal",
+          "sourceAnchor": {
+            "side": "left",
+            "t": 0.3
+          },
+          "targetAnchor": {
+            "side": "top",
+            "t": 0.35
+          },
+          "points": [
+            {
+              "x": 42,
+              "y": 410
+            },
+            {
+              "x": 42,
+              "y": 44
+            },
+            {
+              "x": 1429.5,
+              "y": 44
+            }
+          ]
+        },
+        {
+          "id": "ev_kk0060",
+          "relationId": "rel_kk005z",
+          "routing": "orthogonal",
+          "sourceAnchor": {
+            "side": "left",
+            "t": 0.6
+          },
+          "targetAnchor": {
+            "side": "top",
+            "t": 0.7
+          },
+          "points": [
+            {
+              "x": 26,
+              "y": 460
+            },
+            {
+              "x": 26,
+              "y": 28
+            },
+            {
+              "x": 1482,
+              "y": 28
+            }
+          ]
+        }
+      ],
+      "documentation": "nolayout"
+    },
+    "dg_kk009o": {
+      "id": "dg_kk009o",
+      "name": "Modulok és szolgáltatások",
+      "type": "class",
+      "ownerId": "el_kk0001",
+      "nodes": [
+        {
+          "id": "nv_kk009p",
+          "elementId": "el_kk007c",
+          "x": 40,
+          "y": 450,
+          "w": 212,
+          "h": 172
+        },
+        {
+          "id": "nv_kk009q",
+          "elementId": "el_kk007r",
+          "x": 302,
+          "y": 450,
+          "w": 212,
+          "h": 153
+        },
+        {
+          "id": "nv_kk009r",
+          "elementId": "el_kk0084",
+          "x": 564,
+          "y": 450,
+          "w": 247,
+          "h": 153
+        },
+        {
+          "id": "nv_kk009s",
+          "elementId": "el_kk008q",
+          "x": 861,
+          "y": 450,
+          "w": 205,
+          "h": 134
+        },
+        {
+          "id": "nv_kk009t",
+          "elementId": "el_kk008e",
+          "x": 1116,
+          "y": 450,
+          "w": 233,
+          "h": 153
+        },
+        {
+          "id": "nv_kk009u",
+          "elementId": "el_kk008x",
+          "x": 1399,
+          "y": 450,
+          "w": 268,
+          "h": 96
+        },
+        {
+          "id": "nv_kk009v",
+          "elementId": "el_kk009b",
+          "x": 142,
+          "y": 170,
+          "w": 150,
+          "h": 77
+        },
+        {
+          "id": "nv_kk009w",
+          "elementId": "el_kk0098",
+          "x": 650.75,
+          "y": 170,
+          "w": 150,
+          "h": 77
+        },
+        {
+          "id": "nv_kk009x",
+          "elementId": "el_kk009d",
+          "x": 1307.75,
+          "y": 170,
+          "w": 150,
+          "h": 77
+        },
+        {
+          "id": "nv_kk009y",
+          "elementId": "el_kk0095",
+          "x": 750.5,
+          "y": 20,
+          "w": 150,
+          "h": 96
+        },
+        {
+          "id": "nv_kk009z",
+          "elementId": "el_kk006p",
+          "x": 1787,
+          "y": 170,
+          "w": 240,
+          "h": 96
+        },
+        {
+          "id": "nv_kk00a0",
+          "elementId": "el_kk006s",
+          "x": 1787,
+          "y": 450,
+          "w": 185,
+          "h": 77
+        },
+        {
+          "id": "nv_kk00a1",
+          "elementId": "el_kk006u",
+          "x": 1787,
+          "y": 640,
+          "w": 178,
+          "h": 77
+        },
+        {
+          "id": "nv_kk00a2",
+          "elementId": "el_kk006k",
+          "x": 734,
+          "y": 800,
+          "w": 343,
+          "h": 267
+        },
+        {
+          "id": "nv_kk00a3",
+          "elementId": "el_kk0062",
+          "x": 160,
+          "y": 1000,
+          "w": 150,
+          "h": 83
+        },
+        {
+          "id": "nv_kk00a4",
+          "elementId": "el_kk0064",
+          "x": 160,
+          "y": 1160,
+          "w": 150,
+          "h": 77
+        }
+      ],
+      "edges": [
+        {
+          "id": "ev_kk00av",
+          "relationId": "rel_kk00a5",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00aw",
+          "relationId": "rel_kk00a6",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00ax",
+          "relationId": "rel_kk00a7",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00ay",
+          "relationId": "rel_kk00a8",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00az",
+          "relationId": "rel_kk00a9",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00b0",
+          "relationId": "rel_kk00aa",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00b1",
+          "relationId": "rel_kk00ab",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00b2",
+          "relationId": "rel_kk00ac",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00b3",
+          "relationId": "rel_kk00ad",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00b4",
+          "relationId": "rel_kk00ae",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00b5",
+          "relationId": "rel_kk00af",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00b6",
+          "relationId": "rel_kk00ag",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00b7",
+          "relationId": "rel_kk00ah",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00b8",
+          "relationId": "rel_kk00ai",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00b9",
+          "relationId": "rel_kk00aj",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00ba",
+          "relationId": "rel_kk00ak",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00bb",
+          "relationId": "rel_kk00al",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00bc",
+          "relationId": "rel_kk00am",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00bd",
+          "relationId": "rel_kk00an",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00be",
+          "relationId": "rel_kk00ao",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00bf",
+          "relationId": "rel_kk00ap",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00bg",
+          "relationId": "rel_kk00aq",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00bh",
+          "relationId": "rel_kk00ar",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00bi",
+          "relationId": "rel_kk00as",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00bj",
+          "relationId": "rel_kk00at",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00bk",
+          "relationId": "rel_kk00au",
+          "routing": "straight"
+        }
+      ],
+      "display": {
+        "params": false
+      },
+      "documentation": "nolayout"
+    },
+    "dg_kk00bl": {
+      "id": "dg_kk00bl",
+      "name": "Jelentkezés lemondása",
+      "type": "sequence",
+      "ownerId": "el_kk0001",
+      "nodes": [
+        {
+          "id": "nv_kk00cp",
+          "elementId": "el_kk00bm",
+          "x": 30,
+          "y": 30,
+          "w": 210,
+          "h": 1100
+        },
+        {
+          "id": "nv_kk00cq",
+          "elementId": "el_kk00bn",
+          "x": 270,
+          "y": 30,
+          "w": 210,
+          "h": 1100
+        },
+        {
+          "id": "nv_kk00cr",
+          "elementId": "el_kk00bo",
+          "x": 510,
+          "y": 30,
+          "w": 210,
+          "h": 1100
+        },
+        {
+          "id": "nv_kk00cs",
+          "elementId": "el_kk00bp",
+          "x": 750,
+          "y": 30,
+          "w": 210,
+          "h": 1100
+        },
+        {
+          "id": "nv_kk00ct",
+          "elementId": "el_kk00bq",
+          "x": 990,
+          "y": 30,
+          "w": 210,
+          "h": 1100
+        },
+        {
+          "id": "nv_kk00cu",
+          "elementId": "el_kk00br",
+          "x": 1230,
+          "y": 30,
+          "w": 210,
+          "h": 1100
+        },
+        {
+          "id": "nv_kk00cv",
+          "elementId": "el_kk00bs",
+          "x": 1470,
+          "y": 30,
+          "w": 210,
+          "h": 1100
+        },
+        {
+          "id": "nv_kk00cx",
+          "elementId": "el_kk00cw",
+          "x": 395,
+          "y": 640,
+          "w": 1265,
+          "h": 350
+        },
+        {
+          "id": "nv_kk00cz",
+          "elementId": "el_kk00cy",
+          "x": 415,
+          "y": 800,
+          "w": 1225,
+          "h": 170
+        }
+      ],
+      "edges": [
+        {
+          "id": "ev_kk00bu",
+          "relationId": "rel_kk00bt",
+          "y": 150
+        },
+        {
+          "id": "ev_kk00bw",
+          "relationId": "rel_kk00bv",
+          "y": 200
+        },
+        {
+          "id": "ev_kk00by",
+          "relationId": "rel_kk00bx",
+          "y": 250
+        },
+        {
+          "id": "ev_kk00c0",
+          "relationId": "rel_kk00bz",
+          "y": 300
+        },
+        {
+          "id": "ev_kk00c2",
+          "relationId": "rel_kk00c1",
+          "y": 350
+        },
+        {
+          "id": "ev_kk00c4",
+          "relationId": "rel_kk00c3",
+          "y": 400
+        },
+        {
+          "id": "ev_kk00c6",
+          "relationId": "rel_kk00c5",
+          "y": 450
+        },
+        {
+          "id": "ev_kk00c8",
+          "relationId": "rel_kk00c7",
+          "y": 500
+        },
+        {
+          "id": "ev_kk00ca",
+          "relationId": "rel_kk00c9",
+          "y": 550
+        },
+        {
+          "id": "ev_kk00cc",
+          "relationId": "rel_kk00cb",
+          "y": 600
+        },
+        {
+          "id": "ev_kk00ce",
+          "relationId": "rel_kk00cd",
+          "y": 710
+        },
+        {
+          "id": "ev_kk00cg",
+          "relationId": "rel_kk00cf",
+          "y": 760
+        },
+        {
+          "id": "ev_kk00ci",
+          "relationId": "rel_kk00ch",
+          "y": 870
+        },
+        {
+          "id": "ev_kk00ck",
+          "relationId": "rel_kk00cj",
+          "y": 920
+        },
+        {
+          "id": "ev_kk00cm",
+          "relationId": "rel_kk00cl",
+          "y": 1010
+        },
+        {
+          "id": "ev_kk00co",
+          "relationId": "rel_kk00cn",
+          "y": 1060
+        }
+      ],
+      "documentation": "nolayout"
+    },
+    "dg_kk00d0": {
+      "id": "dg_kk00d0",
+      "name": "Jelentkezés állapotai",
+      "type": "state",
+      "ownerId": "el_kk0001",
+      "nodes": [
+        {
+          "id": "nv_kk00d7",
+          "elementId": "el_kk00d1",
+          "x": 40,
+          "y": 197,
+          "w": 30,
+          "h": 30
+        },
+        {
+          "id": "nv_kk00d8",
+          "elementId": "el_kk00d2",
+          "x": 160,
+          "y": 185,
+          "w": 54,
+          "h": 54
+        },
+        {
+          "id": "nv_kk00d9",
+          "elementId": "el_kk00d3",
+          "x": 400,
+          "y": 40,
+          "w": 170,
+          "h": 70
+        },
+        {
+          "id": "nv_kk00da",
+          "elementId": "el_kk00d4",
+          "x": 400,
+          "y": 320,
+          "w": 170,
+          "h": 70
+        },
+        {
+          "id": "nv_kk00db",
+          "elementId": "el_kk00d5",
+          "x": 860,
+          "y": 177,
+          "w": 170,
+          "h": 70
+        },
+        {
+          "id": "nv_kk00dc",
+          "elementId": "el_kk00d6",
+          "x": 1150,
+          "y": 195,
+          "w": 34,
+          "h": 34
+        }
+      ],
+      "edges": [
+        {
+          "id": "ev_kk00de",
+          "relationId": "rel_kk00dd",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00dg",
+          "relationId": "rel_kk00df",
+          "routing": "straight",
+          "labelOffsets": {
+            "c": {
+              "x": -45,
+              "y": -28
+            }
+          }
+        },
+        {
+          "id": "ev_kk00di",
+          "relationId": "rel_kk00dh",
+          "routing": "straight",
+          "labelOffsets": {
+            "c": {
+              "x": -30,
+              "y": 24
+            }
+          }
+        },
+        {
+          "id": "ev_kk00dk",
+          "relationId": "rel_kk00dj",
+          "routing": "straight",
+          "labelOffsets": {
+            "c": {
+              "x": 40,
+              "y": 0
+            }
+          }
+        },
+        {
+          "id": "ev_kk00dm",
+          "relationId": "rel_kk00dl",
+          "routing": "straight",
+          "labelOffsets": {
+            "c": {
+              "x": 40,
+              "y": -32
+            }
+          }
+        },
+        {
+          "id": "ev_kk00do",
+          "relationId": "rel_kk00dn",
+          "routing": "straight",
+          "labelOffsets": {
+            "c": {
+              "x": 40,
+              "y": 30
+            }
+          }
+        },
+        {
+          "id": "ev_kk00dq",
+          "relationId": "rel_kk00dp",
+          "routing": "straight"
+        }
+      ],
+      "documentation": "nolayout"
+    },
+    "dg_kk00dr": {
+      "id": "dg_kk00dr",
+      "name": "Program futása",
+      "type": "activity",
+      "ownerId": "el_kk0001",
+      "nodes": [
+        {
+          "id": "nv_kk00dt",
+          "elementId": "el_kk00ds",
+          "x": 285,
+          "y": 20,
+          "w": 30,
+          "h": 30
+        },
+        {
+          "id": "nv_kk00dv",
+          "elementId": "el_kk00du",
+          "x": 210,
+          "y": 90,
+          "w": 180,
+          "h": 60
+        },
+        {
+          "id": "nv_kk00dx",
+          "elementId": "el_kk00dw",
+          "x": 210,
+          "y": 200,
+          "w": 180,
+          "h": 60
+        },
+        {
+          "id": "nv_kk00dz",
+          "elementId": "el_kk00dy",
+          "x": 273,
+          "y": 310,
+          "w": 54,
+          "h": 54
+        },
+        {
+          "id": "nv_kk00e1",
+          "elementId": "el_kk00e0",
+          "x": 450,
+          "y": 307,
+          "w": 180,
+          "h": 60
+        },
+        {
+          "id": "nv_kk00e3",
+          "elementId": "el_kk00e2",
+          "x": 700,
+          "y": 320,
+          "w": 34,
+          "h": 34
+        },
+        {
+          "id": "nv_kk00e5",
+          "elementId": "el_kk00e4",
+          "x": 273,
+          "y": 430,
+          "w": 54,
+          "h": 54
+        },
+        {
+          "id": "nv_kk00e7",
+          "elementId": "el_kk00e6",
+          "x": 210,
+          "y": 530,
+          "w": 180,
+          "h": 60
+        },
+        {
+          "id": "nv_kk00e9",
+          "elementId": "el_kk00e8",
+          "x": 273,
+          "y": 640,
+          "w": 54,
+          "h": 54
+        },
+        {
+          "id": "nv_kk00eb",
+          "elementId": "el_kk00ea",
+          "x": 523,
+          "y": 650,
+          "w": 34,
+          "h": 34
+        },
+        {
+          "id": "nv_kk00ed",
+          "elementId": "el_kk00ec",
+          "x": -30,
+          "y": 750,
+          "w": 180,
+          "h": 60
+        },
+        {
+          "id": "nv_kk00ef",
+          "elementId": "el_kk00ee",
+          "x": 273,
+          "y": 860,
+          "w": 54,
+          "h": 54
+        },
+        {
+          "id": "nv_kk00eh",
+          "elementId": "el_kk00eg",
+          "x": 210,
+          "y": 960,
+          "w": 180,
+          "h": 60
+        },
+        {
+          "id": "nv_kk00ej",
+          "elementId": "el_kk00ei",
+          "x": 273,
+          "y": 1070,
+          "w": 54,
+          "h": 54
+        },
+        {
+          "id": "nv_kk00el",
+          "elementId": "el_kk00ek",
+          "x": 210,
+          "y": 1180,
+          "w": 180,
+          "h": 60
+        }
+      ],
+      "edges": [
+        {
+          "id": "ev_kk00en",
+          "relationId": "rel_kk00em",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00ep",
+          "relationId": "rel_kk00eo",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00er",
+          "relationId": "rel_kk00eq",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00et",
+          "relationId": "rel_kk00es",
+          "routing": "straight",
+          "labelOffsets": {
+            "c": {
+              "x": 0,
+              "y": -16
+            }
+          }
+        },
+        {
+          "id": "ev_kk00ev",
+          "relationId": "rel_kk00eu",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00ex",
+          "relationId": "rel_kk00ew",
+          "routing": "straight",
+          "labelOffsets": {
+            "c": {
+              "x": 45,
+              "y": 0
+            }
+          }
+        },
+        {
+          "id": "ev_kk00ez",
+          "relationId": "rel_kk00ey",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00f1",
+          "relationId": "rel_kk00f0",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00f3",
+          "relationId": "rel_kk00f2",
+          "routing": "straight",
+          "labelOffsets": {
+            "c": {
+              "x": 0,
+              "y": -16
+            }
+          }
+        },
+        {
+          "id": "ev_kk00f5",
+          "relationId": "rel_kk00f4",
+          "routing": "orthogonal",
+          "points": [
+            {
+              "x": 60,
+              "y": 667
+            }
+          ],
+          "sourceAnchor": {
+            "side": "left",
+            "t": 0.5
+          },
+          "targetAnchor": {
+            "side": "top",
+            "t": 0.5
+          },
+          "labelOffsets": {
+            "c": {
+              "x": 0,
+              "y": -16
+            }
+          }
+        },
+        {
+          "id": "ev_kk00f7",
+          "relationId": "rel_kk00f6",
+          "routing": "straight",
+          "labelOffsets": {
+            "c": {
+              "x": 68,
+              "y": 0
+            }
+          }
+        },
+        {
+          "id": "ev_kk00f9",
+          "relationId": "rel_kk00f8",
+          "routing": "orthogonal",
+          "points": [
+            {
+              "x": 60,
+              "y": 887
+            }
+          ],
+          "sourceAnchor": {
+            "side": "bottom",
+            "t": 0.5
+          },
+          "targetAnchor": {
+            "side": "left",
+            "t": 0.5
+          }
+        },
+        {
+          "id": "ev_kk00fb",
+          "relationId": "rel_kk00fa",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00fd",
+          "relationId": "rel_kk00fc",
+          "routing": "straight"
+        },
+        {
+          "id": "ev_kk00ff",
+          "relationId": "rel_kk00fe",
+          "routing": "straight",
+          "labelOffsets": {
+            "c": {
+              "x": 45,
+              "y": 0
+            }
+          }
+        },
+        {
+          "id": "ev_kk00fh",
+          "relationId": "rel_kk00fg",
+          "routing": "orthogonal",
+          "points": [
+            {
+              "x": 175,
+              "y": 1210
+            },
+            {
+              "x": 175,
+              "y": 887
+            }
+          ],
+          "sourceAnchor": {
+            "side": "left",
+            "t": 0.5
+          },
+          "targetAnchor": {
+            "side": "left",
+            "t": 0.5
+          }
+        },
+        {
+          "id": "ev_kk00fj",
+          "relationId": "rel_kk00fi",
+          "routing": "orthogonal",
+          "points": [
+            {
+              "x": 650,
+              "y": 1097
+            },
+            {
+              "x": 650,
+              "y": 457
+            }
+          ],
+          "sourceAnchor": {
+            "side": "right",
+            "t": 0.5
+          },
+          "targetAnchor": {
+            "side": "right",
+            "t": 0.5
+          },
+          "labelOffsets": {
+            "c": {
+              "x": -60,
+              "y": 0
+            }
+          }
+        }
+      ],
+      "documentation": "nolayout"
+    }
+  }
+}

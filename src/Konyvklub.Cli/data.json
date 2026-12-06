@@ -1,0 +1,86 @@
+{
+  "categories": [
+    { "categoryId": "CAT01", "name": "Sci-Fi & Fantasy", "active": true },
+    { "categoryId": "CAT02", "name": "Klasszikus", "active": true },
+    { "categoryId": "CAT03", "name": "Ismeretterjesztő", "active": true },
+    { "categoryId": "CAT04", "name": "Történelem", "active": true },
+    { "categoryId": "CAT05", "name": "Költészet", "active": false }
+  ],
+  "books": [
+    { "bookId": "B501", "title": "Dűne", "author": "Frank Herbert", "isbn": "9789630599999", "publishedYear": 1965, "categoryId": "CAT01", "active": true },
+    { "bookId": "B502", "title": "Alapítvány", "author": "Isaac Asimov", "isbn": "9789634065421", "publishedYear": 1951, "categoryId": "CAT01", "active": true },
+    { "bookId": "B503", "title": "Egri csillagok", "author": "Gárdonyi Géza", "isbn": "9789631195305", "publishedYear": 1899, "categoryId": "CAT04", "active": true },
+    { "bookId": "B504", "title": "A Pál utcai fiúk", "author": "Molnár Ferenc", "isbn": "9789631186136", "publishedYear": 1906, "categoryId": "CAT02", "active": true },
+    { "bookId": "B505", "title": "Sapiens", "author": "Yuval Noah Harari", "isbn": "9789632938802", "publishedYear": 2011, "categoryId": "CAT03", "active": true },
+    { "bookId": "B506", "title": "1984", "author": "George Orwell", "isbn": "9789630789123", "publishedYear": 1949, "categoryId": "CAT02", "active": false }
+  ],
+  "members": [
+    { "memberId": "M001", "name": "Kovács Anna", "email": "anna.kovacs@example.com", "role": "club_leader" },
+    { "memberId": "M002", "name": "Nagy Péter", "email": "peter.nagy@example.com", "role": "member" },
+    { "memberId": "M003", "name": "Szabó Júlia", "email": "julia.szabo@example.com", "role": "club_leader" },
+    { "memberId": "M004", "name": "Tóth Bence", "email": "bence.toth@example.com", "role": "member" },
+    { "memberId": "M005", "name": "Kiss Dóra", "email": "dora.kiss@example.com", "role": "member" },
+    { "memberId": "M006", "name": "Farkas Gergő", "email": "gergo.farkas@example.com", "role": "member" }
+  ],
+  "clubs": [
+    {
+      "clubId": "C101",
+      "name": "Sci-Fi Olvasókör",
+      "description": "Klasszikus és modern sci-fi művek megbeszélése.",
+      "categoryId": "CAT01",
+      "leaderId": "M001",
+      "memberIds": ["M001", "M002", "M004", "M005"],
+      "active": true
+    },
+    {
+      "clubId": "C102",
+      "name": "Klasszikusok Köre",
+      "description": "Magyar és világirodalmi klasszikusok.",
+      "categoryId": "CAT02",
+      "leaderId": "M003",
+      "memberIds": ["M003", "M002", "M006"],
+      "active": true
+    },
+    {
+      "clubId": "C103",
+      "name": "Történelmi Esték",
+      "description": "Történelmi regények és ismeretterjesztő könyvek.",
+      "categoryId": "CAT04",
+      "leaderId": "M001",
+      "memberIds": ["M001", "M006"],
+      "active": false
+    }
+  ],
+  "events": [
+    { "eventId": "E1001", "clubId": "C101", "bookId": "B501", "title": "Dűne elemző est", "dateTime": "2026-11-15T18:00:00", "location": "Központi Könyvtár 3. terem", "maxCapacity": 10, "deadline": "2026-11-14T23:59:00", "active": true },
+    { "eventId": "E1002", "clubId": "C102", "bookId": "B504", "title": "A Pál utcai fiúk újraolvasva", "dateTime": "2026-11-20T18:00:00", "location": "Kávéház, Fő utca 12.", "maxCapacity": 5, "deadline": "2026-11-19T20:00:00", "active": true },
+    { "eventId": "E1003", "clubId": "C101", "bookId": "B502", "title": "Alapítvány – bevezető", "dateTime": "2026-11-28T18:00:00", "location": "Központi Könyvtár 3. terem", "maxCapacity": 8, "deadline": "2026-11-27T12:00:00", "active": false },
+    { "eventId": "E1004", "clubId": "C101", "bookId": "B502", "title": "Alapítvány beszélgetés", "dateTime": "2027-09-15T18:00:00", "location": "Központi Könyvtár 3. terem", "maxCapacity": 2, "deadline": "2027-09-13T23:59:00", "active": true },
+    { "eventId": "E1005", "clubId": "C102", "bookId": "B504", "title": "Online olvasókör", "dateTime": "2027-10-22T19:00:00", "location": "https://meet.example.com/klasszikusok", "maxCapacity": 10, "deadline": "2027-10-20T23:59:00", "active": true },
+    { "eventId": "E1006", "clubId": "C101", "bookId": "B501", "title": "Dűne – második rész", "dateTime": "2026-12-08T18:00:00", "location": "Központi Könyvtár 3. terem", "maxCapacity": 10, "deadline": "2026-12-04T23:59:00", "active": true },
+    { "eventId": "E1007", "clubId": "C103", "bookId": "B503", "title": "Egri csillagok est", "dateTime": "2026-10-10T17:00:00", "location": "Városi Múzeum", "maxCapacity": 6, "deadline": "2026-10-08T20:00:00", "active": true }
+  ],
+  "registrations": [
+    { "registrationId": "REG01", "eventId": "E1001", "memberId": "M002", "registeredAt": "2026-10-20T10:15:00", "status": "confirmed" },
+    { "registrationId": "REG02", "eventId": "E1001", "memberId": "M004", "registeredAt": "2026-10-21T09:00:00", "status": "confirmed" },
+    { "registrationId": "REG03", "eventId": "E1001", "memberId": "M005", "registeredAt": "2026-10-22T16:30:00", "status": "cancelled" },
+    { "registrationId": "REG04", "eventId": "E1002", "memberId": "M002", "registeredAt": "2026-11-01T12:00:00", "status": "confirmed" },
+    { "registrationId": "REG05", "eventId": "E1002", "memberId": "M006", "registeredAt": "2026-11-02T08:45:00", "status": "confirmed" },
+    { "registrationId": "REG06", "eventId": "E1003", "memberId": "M002", "registeredAt": "2026-11-10T19:00:00", "status": "confirmed" },
+    { "registrationId": "REG07", "eventId": "E1004", "memberId": "M001", "registeredAt": "2026-12-01T10:00:00", "status": "confirmed" },
+    { "registrationId": "REG08", "eventId": "E1004", "memberId": "M002", "registeredAt": "2026-12-01T11:30:00", "status": "confirmed" },
+    { "registrationId": "REG09", "eventId": "E1004", "memberId": "M004", "registeredAt": "2026-12-02T09:15:00", "status": "waitlisted" },
+    { "registrationId": "REG10", "eventId": "E1006", "memberId": "M005", "registeredAt": "2026-11-30T17:00:00", "status": "confirmed" },
+    { "registrationId": "REG11", "eventId": "E1007", "memberId": "M006", "registeredAt": "2026-10-01T10:00:00", "status": "confirmed" },
+    { "registrationId": "REG12", "eventId": "E1007", "memberId": "M001", "registeredAt": "2026-10-02T10:00:00", "status": "confirmed" }
+  ],
+  "reviews": [
+    { "reviewId": "REV01", "bookId": "B501", "memberId": "M002", "rating": 5, "comment": "Lenyűgöző világépítés, alapmű!", "timestamp": "2026-10-18T14:30:00" },
+    { "reviewId": "REV02", "bookId": "B501", "memberId": "M004", "rating": 9, "comment": "Az est után még jobban tetszett.", "timestamp": "2026-11-16T20:10:00" },
+    { "reviewId": "REV03", "bookId": "B504", "memberId": "M006", "rating": 8, "comment": "Felnőttként is megható.", "timestamp": "2026-11-21T09:00:00" },
+    { "reviewId": "REV04", "bookId": "B502", "memberId": "M002", "rating": 7, "comment": "Lassan indul, de megéri.", "timestamp": "2026-11-25T18:20:00" },
+    { "reviewId": "REV05", "bookId": "B503", "memberId": "M001", "rating": 10, "comment": "Kötelező olvasmány, de jogosan.", "timestamp": "2026-10-12T11:00:00" },
+    { "reviewId": "REV06", "bookId": "B505", "memberId": "M005", "rating": 9, "comment": "Sok új szempontot adott.", "timestamp": "2026-11-02T21:45:00" },
+    { "reviewId": "REV07", "bookId": "B506", "memberId": "M003", "rating": 8, "comment": "Ijesztően aktuális.", "timestamp": "2026-09-15T16:00:00" }
+  ]
+}
